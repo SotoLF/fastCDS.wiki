@@ -107,7 +107,6 @@ Available pre-built indexes:
 | `mouse` | `gencode_vM34_mouse.idx` (~73 MB) | GENCODE vM34 basic, GRCm39 |
 | `yeast` | `refseq_R64_yeast.idx` (~1.4 MB) | NCBI RefSeq *S. cerevisiae* R64 |
 | `human-v86` | `ensembl_v86_human.idx` (~87 MB) | Ensembl 86, matches `EnsDb.Hsapiens.v86` (validation) |
-| `human-v115` | `ensembl_v15_human.idx` (~87 MB) | Ensembl 115 
 
 
 `prot2exon fetch` at a glance:
