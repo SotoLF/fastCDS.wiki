@@ -1,4 +1,4 @@
-# Mapping
+# Mapping (`prot2exon map`)
 
 `prot2exon map` projects protein-domain amino-acid coordinates onto a transcript's genomic CDS / UTR / intron structure. You give it a query BED and an index (or GTF), pick how you want the answer shaped with `--output`, and it writes a set of TSVs and BEDs describing where the domain lives in the genome.
 

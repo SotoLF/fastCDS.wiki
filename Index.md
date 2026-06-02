@@ -1,4 +1,4 @@
-# Building an index
+# Building an index (`prot2exon index`, `prot2exon fetch`)
 
 Every `prot2exon map` run needs a binary index of a genome's GTF annotation. You either build one from a GTF — obtain the GTF, then index it with `prot2exon index` — or skip all of that and retrieve a pre-built index from Zenodo with `prot2exon fetch`. Once you have an index, see [[Mapping]]. For installation, see [[Installation]].
 
@@ -26,7 +26,36 @@ If the proteins you care about aren't in the reference — transgenes, non-refer
 cat reference.gtf custom_proteins.gtf > combined.gtf
 ```
 
-Keep every `transcript_id` unique across the combined file. To inject custom proteins from a small table of genomic blocks instead of hand-writing GTF lines, `scripts/append_custom_proteins.py` does that (strand-aware exon numbering, one TSV row per protein) — see the script's header for the column format. Either way you end up with one GTF to index in the next step, and your custom protein IDs then behave exactly like reference ones.
+Keep every `transcript_id` unique across the combined file. To inject custom proteins from a small table of genomic blocks instead of hand-writing GTF lines, `scripts/append_custom_proteins.py` does that — strand-aware exon numbering, one TSV row per transcript.
+
+#### Input TSV
+
+A tab-separated table with one row per transcript:
+
+```
+protein_id   transcript_id   gene_id  gene_name  chrom    strand  blocks
+NP_NOVEL_1   NM_NOVEL_1      G_NOV1   NOVEL_1    chr_X    +       100-150;200-280;350-410
+NP_NOVEL_2   NM_NOVEL_2      G_NOV2   NOVEL_2    chr_X    -       5000-5100;4800-4900;4600-4700
+```
+
+| Column | Meaning |
+|---|---|
+| `protein_id`, `transcript_id`, `gene_id`, `gene_name` | IDs the rest of the pipeline will see. Pick whatever scheme you like; just keep them unique. |
+| `chrom`, `strand` | Genomic placement. Strand drives exon numbering. |
+| `blocks` | Semicolon-separated `start-end` genomic ranges (1-based inclusive, GTF style), written in genomic order (ascending `start`). The script assigns exon numbers strand-aware: on `-` strand the highest-coordinate block becomes exon 1. |
+
+#### Run
+
+The script emits the custom `transcript` / `exon` / `CDS` rows to stdout — append them to a copy of your reference GTF, then index it:
+
+```bash
+cp gencode.v49.primary_assembly.annotation.gtf combined.gtf
+python3 scripts/append_custom_proteins.py --in my_custom_proteins.tsv >> combined.gtf
+```
+
+Use `--out combined_rows.gtf` to write to a file instead of stdout, and `--source-tag <text>` to set the GTF `source` column for these rows (default `custom`).
+
+Either way you end up with one GTF to index in the next step, and your custom protein IDs then behave exactly like reference ones.
 
 ## 2. Index a local GTF
 

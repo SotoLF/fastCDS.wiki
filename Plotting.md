@@ -1,4 +1,4 @@
-# Plotting
+# Plotting (`prot2exon plot`)
 
 Once you have an `isoform_structure.tsv` from [[Mapping]], `prot2exon plot` renders it as a static figure (matplotlib) or as an interactive viewer (plotly or a self-contained vanilla-JS viewer). The plotter reads the TSV directly and never re-derives coordinates from the genome, so anything you can express by editing the table is plottable.
 
