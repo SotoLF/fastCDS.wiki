@@ -213,8 +213,6 @@ All three share the same column layout — they differ only in which feature typ
 | `domain_introns.tsv`      | every intron row |
 | `isoform_structure.tsv`   | every 5′UTR / CDS / 3′UTR / intron row |
 
-You can therefore `cat` or `join` them on `input_id` / `feature_id` interchangeably.
-
 **Identity columns:** `input_id`, `gene_id`, `gene_name`, `transcript_id`, `protein_id`, `domain_id`.
 
 **Location columns:**

@@ -81,7 +81,7 @@ From Python, `build_index` is the mirror of `prot2exon index` — it indexes a l
 
 ```python
 import prot2exon as p2e
-idx = p2e.build_index("combined.gtf", out="human.idx")
+idx = p2e.build_index("gencode.v49.primary_assembly.annotation.gtf", out="human.idx")
 ```
 
 See [[Python API]] for using the resulting index programmatically.
