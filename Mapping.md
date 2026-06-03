@@ -37,7 +37,7 @@ Every `--output` mode describes the *same* mapping; they are complementary views
 
 Answers *which CDS exons code the domain?* — every CDS exon of the transcript, classified by whether it overlaps the domain.
 
-| File | Contents |
+| Output File | Contents |
 |---|---|
 | `domain_cds_segments.tsv` | one row per CDS exon of the transcript, each with an `overlaps_domain` column |
 | `domain_cds_segments.bed` | subset: only the CDS exons that code the domain (`coding_overlap`) |
@@ -64,7 +64,7 @@ result.cds_segments   # DataFrame of CDS rows
 
 Answers *which introns fall inside the domain's genomic span?* — every intron of the transcript, classified by whether it lies within the domain envelope.
 
-| File | Contents |
+| Output File | Contents |
 |---|---|
 | `domain_introns.tsv` | one row per intron of the transcript, each with an `overlaps_domain` column |
 | `domain_introns.bed` | subset: only the introns inside the domain span (`inside_domain_genomic_span`) |
@@ -86,7 +86,7 @@ result.introns        # DataFrame of intron rows
 
 Answers *what is the single genomic envelope of the domain, introns included?* — one interval per domain, from its first coding base to its last.
 
-| File | Contents |
+| Output File | Contents |
 |---|---|
 | `domain_span_with_introns.bed` | one row per domain: first → last coding base, spanning any introns in between |
 
@@ -107,7 +107,7 @@ See [Output description](#output-description) for the BED column meanings.
 
 `--bed12` is an add-on flag, not an output mode: it writes one extra file, `domain_blocks.bed12`, *in addition to* whatever `--output` you chose. Use it to get an IGV-ready BED12 alongside a narrower view such as `coding`. It is a no-op under `--output all` or `--output bed12`, which already write the file.
 
-| File | Contents |
+| Output File | Contents |
 |---|---|
 | `domain_blocks.bed12` | one IGV/UCSC-ready BED12 row per domain — the domain envelope drawn thick, with the coding CDS slices as blocks and the in-domain introns as gaps |
 
