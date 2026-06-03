@@ -2,19 +2,10 @@
 
 prot2exon ships as a single package containing both a **C++ binary** (the `index` and `map` commands) and a **Python wrapper** (the `fetch` / `plot` commands, the `Mapper` API, and the DataFrame helpers). pip and bioconda both give you the whole thing.
 
-| Method | Ships the binary | Best for |
-|---|---|---|
-| **pip** | ✅ pre-built wheels (Linux + macOS) | Most users. |
-| **bioconda / pixi** | ✅ built by conda | conda/mamba users; pinned scientific stacks. |
-| **build from source** | ✅ you compile it | Development, custom builds, Windows (via WSL). |
-
 ## pip
 
 ```bash
 pip install prot2exon
-# optional extras:
-pip install "prot2exon[html]"        # plotly interactive HTML
-pip install "prot2exon[all]"         # html + benchmarks + notebooks
 ```
 
 The wheel bundles the compiled binary (as `prot2exon/_bin/prot2exon-core`), so all four commands work immediately — nothing else to install:
@@ -57,7 +48,7 @@ Requirements:
 
 - C++17 toolchain (g++ ≥ 9, clang ≥ 10, or MSVC ≥ 2019)
 - CMake ≥ 3.16
-- OpenMP (optional — enables `--threads`; the binary still runs single-threaded without it)
+- OpenMP (optional)
 
 ```bash
 git clone https://github.com/SotoLF/Prot2Exon.git
@@ -65,12 +56,8 @@ cd Prot2Exon
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make -j$(nproc)
-```
 
-The binary lands at `build/prot2exon`. Then install the Python wrapper editable so `fetch`/`plot` and the API are available too:
 
-```bash
-cd ..
 pip install -e .
 ```
 
@@ -94,13 +81,3 @@ prot2exon --version             # C++ binary, prints the index format version
 prot2exon plot --help           # Python plotter
 prot2exon fetch list            # pre-built indexes + GTF-build presets
 ```
-
-Then run the test suite from a source checkout (dev deps + wrapper + pytest):
-
-```bash
-pip install -r tests/requirements-dev.txt
-pip install -e python/
-pytest -q                       # expects "N passed"
-```
-
-Once installed, head to [[Building an index|Index]]. Tuning flags for large runs live on [[Performance and Benchmarking]].
