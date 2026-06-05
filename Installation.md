@@ -15,13 +15,7 @@ prot2exon --version
 prot2exon fetch list
 ```
 
-Pre-built `py3-none` wheels are published for **Linux (manylinux x86_64)** and **macOS (Intel + Apple Silicon)**, and work on any Python 3.9+. On platforms without a wheel — notably **Windows** — pip falls back to the source distribution, which compiles the C++ on install and therefore needs a C++17 toolchain + CMake (the smoothest Windows path is WSL or conda). To point the wrapper at a binary other than the bundled one, set `PROT2EXON_BIN`:
-
-```bash
-export PROT2EXON_BIN=/path/to/prot2exon-core
-```
-
-Discovery order: `$PROT2EXON_BIN`, then the wheel-bundled `_bin/prot2exon-core`, then `./build/prot2exon` in a source checkout, then `prot2exon-core` on `$PATH`.
+Ready-to-use wheels cover **Linux** and **macOS** (Intel + Apple Silicon), Python 3.9+. **Windows is not supported directly** — there's no Windows build, so run prot2exon inside [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where it installs and behaves exactly like on Linux.
 
 ## bioconda
 
@@ -62,22 +56,3 @@ pip install -e .
 ```
 
 The repo's `bin/prot2exon` wrapper finds `build/prot2exon` automatically, so you can run the four commands straight from the checkout.
-
-## Docker
-
-A `Dockerfile` at the repo root bundles both the binary and the wrapper:
-
-```bash
-docker build -t prot2exon .
-docker run --rm -v "$(pwd):/work" prot2exon \
-    map --index /work/human.idx --bed /work/queries.bed \
-        --out-dir /work/out --output all
-```
-
-## Smoke test
-
-```bash
-prot2exon --version             # C++ binary, prints the index format version
-prot2exon plot --help           # Python plotter
-prot2exon fetch list            # pre-built indexes + GTF-build presets
-```

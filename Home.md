@@ -23,7 +23,7 @@ prot2exon plot  --isoform results/isoform_structure.tsv \   # 3. plot -> see Plo
 | Command | Does | Page |
 |---|---|---|
 | `index` | Build a binary index from a GTF. | [Building an index](Index) |
-| `fetch` | Download a pre-built index, or download a GTF and build one. | [Building an index](Index) |
+| `fetch` | Download a pre-built index from Zenodo. | [Building an index](Index) |
 | `map`   | Map protein/domain queries to genomic structure. | [Mapping](Mapping) |
 | `plot`  | Render a static (PDF/PNG) or interactive (HTML) figure. | [Plotting](Plotting) |
 
