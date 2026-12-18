@@ -9,14 +9,14 @@ The Python package wraps the C++ binary and returns results as pandas DataFrames
 ```python
 import fastCDS as fc
 
-# Option A: download a pre-built index from Zenodo
-idx = fc.fetch_index("human")
+# Option A: download a pre-built index from Zenodo (`fastCDS fetch list`)
+idx = fc.fetch_index("hsapiens_grch38_gencode49")
 
 # Option B: build from a local GTF or GFF3 (plain or .gz)
 idx = fc.build_index("annotation.gtf.gz", out="human.idx")
 ```
 
-- `fetch_index(target)` caches downloads under `~/.cache/fastCDS/` and returns the `Path`. Run `fastCDS fetch list` to see available targets.
+- `fetch_index(target)` downloads a SHA-256–verified v6 index from Zenodo ([10.5281/zenodo.25389413](https://doi.org/10.5281/zenodo.25389413)), caches it under `~/.cache/fastCDS/`, and returns its `Path`. Target names follow `<species>_<assembly>_<source>` (legacy shortcuts like `"human"`, `"mouse"`, and `"yeast"` still work).
 - `build_index(gtf, out=None, *, binary=None, force=False)` reuses an existing `out` file unless `force=True`.
 
 ---
@@ -125,6 +125,40 @@ Filter to one `input_id` label:
 ```python
 sub = result.by_input_id("TP53_DBD")
 ```
+
+---
+
+## Validating coordinates (`fc.validate`)
+
+Check mapped coordinates against a reference genome, protein FASTA, transcript mRNA FASTA, or BAM alignments directly from Python or Jupyter:
+
+```python
+import fastCDS as fc
+
+mapper = fc.Mapper("human.idx", threads=4)
+res = mapper.map_batch(queries, output="coding")
+
+# Genome vs protein check directly on a MappingResult
+val = mapper.validate(res, genome="GRCh38.fa", proteins="pep.fa.gz")
+val.transcripts        # validation_transcripts.tsv (DataFrame)
+val.summary            # validation_summary.tsv (DataFrame)
+
+# Full coordinate validation and adjustment with mRNA + BAM alignments
+val = fc.validate(
+    res,                       # MappingResult or path to a `fastCDS map` folder
+    genome="GRCh38.fa",
+    proteins="protein.faa.gz",
+    transcripts="rna.fna.gz",
+    alignments="knownrefseq_alns.bam",
+    index="human.idx",
+    keep_outputs="val_out/",   # omit (or False) to clean up automatically
+)
+
+# Reload a previous validation folder
+val = fc.read_validation_dir("val_out/")
+```
+
+`ValidationResult` exposes `summary`, `transcripts`, `differences`, `summary_placements`, `transcripts_placements`, `summary_bed`, and `metadata` as DataFrames/dict, plus count helpers (`n_queries`, `n_transcripts`, `n_ok_proteins`, `n_flagged_proteins`, `n_adjusted`, `n_recovered`).
 
 ---
 
