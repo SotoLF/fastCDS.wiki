@@ -36,7 +36,7 @@ Pass `--compact-genomic` for static plots, or switch to **Compact** mode in the 
 Plotly embeds or loads a full charting library. Use the default `js` engine (`--out fig.html`) for a ~40 KB offline standalone file.
 
 ### Does fastCDS run on Windows?
-There is no native Windows wheel. Run fastCDS inside [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where pip and conda installs work just like on Linux.
+There is no native Windows wheel. Run fastCDS inside [WSL](https://learn.microsoft.com/windows/wsl/install) (Windows Subsystem for Linux), where pip and source installs work just like on Linux.
 
 ### How do I cite fastCDS?
 Until the manuscript is published, please cite the repository: <https://github.com/SotoLF/fastCDS> (see [`CITATION.cff`](https://github.com/SotoLF/fastCDS/blob/main/CITATION.cff)).

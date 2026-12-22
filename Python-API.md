@@ -205,8 +205,9 @@ fc.render_interactive_html_stack(result, "stack.html", plot_height=40)
 
 1. `binary=` argument passed to `Mapper(...)`
 2. `$FASTCDS_BIN` environment variable
-3. Local source build (`build/fastCDS` or `bin/fastCDS`)
-4. `fastCDS-core` or `fastCDS` on `$PATH` (automatic for pip/conda installs)
+3. Wheel-bundled binary (`fastCDS/_bin/fastCDS-core`, automatic for `pip install fastCDS`)
+4. Local source build (`build/fastCDS` or `bin/fastCDS`)
+5. `fastCDS-core` or `fastCDS` on `$PATH` (manual install)
 
 ---
 

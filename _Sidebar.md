@@ -2,8 +2,6 @@
 
 **1. [Installation](Installation)**
 - [pip](Installation#pip)
-- [bioconda](Installation#bioconda)
-- [pixi](Installation#pixi)
 - [Build from source](Installation#build-from-source)
 - [Docker](Installation#docker)
 
